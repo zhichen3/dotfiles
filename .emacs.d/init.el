@@ -187,8 +187,8 @@
 ;; This is done if image is outside of content tree
 (setq org-hugo-default-static-subdirectory-for-externals "ox-hugo")
 (setq org-hugo-external-file-extensions-allowed-for-copying
-      '("JPG" "PNG" "JPEG" "GIF" "SVG" "PDF" "MP4"
-        "jpg" "png" "jpeg" "gif" "svg" "pdf" "mp4"))
+      '("JPG" "PNG" "JPEG" "GIF" "SVG" "PDF" "MP4" "PDF"
+        "jpg" "png" "jpeg" "gif" "svg" "pdf" "mp4" "pdf"))
 
 ;; enable copy and paste to clipboard in emacs nw
 ;; Remember to install xclip for this
