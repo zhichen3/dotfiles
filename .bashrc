@@ -65,3 +65,5 @@ export TERM=xterm-256color
 ### Allow bash integration into eshell
 [ -n "$EAT_SHELL_INTEGRATION_DIR" ] && \
   source "$EAT_SHELL_INTEGRATION_DIR/bash"
+
+### allow wireguard connection do: sudo wg-quick up wg0, wg0 is the conf file.
