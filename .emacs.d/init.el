@@ -22,7 +22,7 @@
 ;; ;; (package-initialize)
 
 ;; ;; list the packages you want
-;; (setq package-list '(xclip company eglot markdown-mode yaml-mode ox-hugo eat))
+;; (setq package-list '(xclip company eglot markdown-mode yaml-mode plantuml-mode ox-hugo eat))
 
 ;; ;;fetch the list of packages available
 ;; (unless package-archive-contents
@@ -54,7 +54,7 @@
  '(global-display-line-numbers-mode t)
  '(global-tab-line-mode t)
  '(inhibit-startup-screen t)
- '(package-selected-packages '(yaml-mode eat quelpa company eglot xclip))
+ '(package-selected-packages nil)
  '(tool-bar-mode nil)
  '(warning-suppress-types '((emacs))))
 (custom-set-faces
@@ -65,12 +65,15 @@
  '(org-level-1 ((t (:family "JetBrains Mono" :height 1.3))))
  '(org-level-2 ((t (:family "JetBrains Mono" :height 1.2))))
  '(org-level-3 ((t (:family "JetBrains Mono" :height 1.15))))
- '(org-level-4 ((t (:family "JetBrains Mono" :height 1.10))))
+ '(org-level-4 ((t (:family "JetBrains Mono" :height 1.1))))
  '(org-level-5 ((t (:family "JetBrains Mono" :height 1.05))))
  '(org-level-6 ((t (:family "JetBrains Mono" :height 1.0))))
  '(org-level-7 ((t (:family "JetBrains Mono" :height 1.0))))
  '(org-level-8 ((t (:family "JetBrains Mono" :height 1.0))))
  '(rainbow-delimiters-depth-1-face ((t (:foreground "#CC0000"))))
+ '(rainbow-delimiters-depth-10-face ((t (:foreground "#4E9A06"))))
+ '(rainbow-delimiters-depth-11-face ((t (:foreground "#204A87"))))
+ '(rainbow-delimiters-depth-12-face ((t (:foreground "#5C3566"))))
  '(rainbow-delimiters-depth-2-face ((t (:foreground "#F57900"))))
  '(rainbow-delimiters-depth-3-face ((t (:foreground "#73D216"))))
  '(rainbow-delimiters-depth-4-face ((t (:foreground "#3465A4"))))
@@ -79,9 +82,6 @@
  '(rainbow-delimiters-depth-7-face ((t (:foreground "#8F5902"))))
  '(rainbow-delimiters-depth-8-face ((t (:foreground "#A40000"))))
  '(rainbow-delimiters-depth-9-face ((t (:foreground "#CE5C00"))))
- '(rainbow-delimiters-depth-10-face ((t (:foreground "#4E9A06"))))
- '(rainbow-delimiters-depth-11-face ((t (:foreground "#204A87"))))
- '(rainbow-delimiters-depth-12-face ((t (:foreground "#5C3566"))))
  '(whitespace-line ((t (:background "#333333"))))
  '(whitespace-newline ((t (:foreground "#BABDB6"))))
  '(whitespace-space ((t (:foreground "#BABDB6"))))
@@ -160,10 +160,11 @@
 
 ;; load highlight-indent-guides.el and enable by default
 (load "~/.emacs.d/highlight-indent-guides.el")
-(add-hook 'prog-mode-hook 'highlight-indent-guides-mode)
+(require 'highlight-indent-guides)
+;; (add-hook 'prog-mode-hook 'highlight-indent-guides-mode) ;; Enable by default
 (setq highlight-indent-guides-method 'character)
 (setq highlight-indent-guides-suppress-auto-error t)
-(require 'highlight-indent-guides)
+
 
 
 ;; load rainbow-delimiters.el
@@ -195,7 +196,14 @@
 ;; Remember to install xclip for this
 (xclip-mode 1)
 
-;; Remember to install eglot for this
+
+;; flyspell mode settings
+;; Use aspell as the backend
+(setq ispell-program-name "aspell")
+(setq ispell-dictionary "en_US")
+
+;; Enable Flyspell automatically in text-related modes (Markdown, LaTeX, Org, etc.)
+(add-hook 'text-mode-hook #'flyspell-mode)
 
 ;;
 ;; Org mode
@@ -255,7 +263,6 @@
   (set-face-foreground 'org-level-8 "deepskyblue1")
 )
 
-
 ;; Allow temporarily showing pretty-entities, emphasis markers, and etc
 ;; when cursor is near them
 (load "~/.emacs.d/org-appear.el")
@@ -269,6 +276,27 @@
 (setq org-appear-inside-latex t) ;; enable toggling inside latex fragments
 
 
+;; Allows to evaluate UML within org source code
+;; Need to first install plant UML, do
+;; sudo dnf install plantuml
+;; then set path to where plantuml jar is, do:
+;; rpm -ql plantuml | grep -i jar
+(require 'plantuml-mode)
+(add-to-list 'auto-mode-alist '("\\.puml\\'" . plantuml-mode))
+(setq org-plantuml-jar-path "/usr/share/java/plantuml.jar")
+
+;; Load org babel language
+;; Currently loads python and plant UML
+(org-babel-do-load-languages
+ 'org-babel-load-languages
+ '((python . t)
+   (plantuml . t)))
+
+;; Always evaluates these babel languages
+(setq org-confirm-babel-evaluate
+      (lambda (lang body)
+        (not (member lang '("python" "plantuml")))))
+
 ;; Change different bullets
 (load "~/.emacs.d/org-superstar.el")
 (require 'org-superstar) ;; Change the bullets
@@ -281,9 +309,9 @@
 (add-hook 'org-mode-hook 'org-indent-mode)
 
 ;; Change hyphens, - to dots
-(font-lock-add-keywords 'org-mode
-                        '(("^ *\\([-]\\) "
-                           (0 (prog1 () (compose-region (match-beginning 1) (match-end 1) "•"))))))
+;; (font-lock-add-keywords 'org-mode
+;;                         '(("^ *\\([-]\\) "
+;;                            (0 (prog1 () (compose-region (match-beginning 1) (match-end 1) "•"))))))
 
 ;; Change the font size of latex fragment (math) rendering
 (require 'org)

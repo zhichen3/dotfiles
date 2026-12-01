@@ -35,7 +35,7 @@ alias emacs="emacs-lucid"
 export AMREX_HOME=~/Github/amrex
 export MICROPHYSICS_HOME=~/Github/Microphysics
 export CASTRO_HOME=~/Github/Castro
-export AMREX_HYPRE_HOME=~/Github/hypre-2.26.0/src/hypre
+export AMREX_HYPRE_HOME=~/Github/hypre-2.33.0/src/hypre
 
 ### set WINEPREFIX
 export WINEPREFIX=$HOME/.wine
