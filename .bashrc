@@ -67,3 +67,19 @@ export TERM=xterm-256color
   source "$EAT_SHELL_INTEGRATION_DIR/bash"
 
 ### allow wireguard connection do: sudo wg-quick up wg0, wg0 is the conf file.
+
+## MESA environment variables function
+mesa_init() {
+    # set OMP_NUM_THREADS to be the number of cores on your machine
+    export OMP_NUM_THREADS=4
+
+    # you should have done this when you set up the MESA SDK
+    # The directory shown is only an example and must be modified for your particular system.
+    export MESA_DIR=~/Github/mesa
+
+    export MESASDK_ROOT=~/Desktop/mesasdk-26.6.1
+    source $MESASDK_ROOT/bin/mesasdk_init.sh
+
+    # add shmesa (the MESA command line tool) to your PATH
+    export PATH=$PATH:$MESA_DIR/scripts/shmesa
+}
